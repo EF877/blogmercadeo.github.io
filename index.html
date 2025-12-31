@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blogs de Gerencia y Mercado</title>
+
+  <style>
+    /* --- ESTILOS GENERALES (tu estilo original, conservado) --- */
+    body {
+      font-family: "Poppins", "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f3f6fa;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #004d99, #5b00b7);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.3em;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+    }
+
+    header p {
+      margin-top: 8px;
+      font-size: 1.1em;
+      opacity: 0.9;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #004d99;
+      padding: 14px 22px;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 600;
+      transition: all 0.3s;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      background-color: #f0f7ff;
+      border-bottom: 3px solid #5b00b7;
+      color: #5b00b7;
+    }
+
+    /* highlighted nav (active) */
+    nav a.active {
+      border-bottom: 3px solid #5b00b7;
+      color: #5b00b7;
+    }
+
+    section {
+      display: none;
+      padding: 25px;
+      background-color: white;
+      margin: 30px auto;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 900px;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    h2 {
+      color: #004d99;
+      border-left: 6px solid #5b00b7;
+      padding-left: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::before { content: "💼"; }
+
+    footer {
+      text-align: center;
+      background: linear-gradient(135deg, #004d99, #5b00b7);
+      color: white;
+      padding: 15px;
+      margin-top: 30px;
+      font-size: 0.9em;
+    }
+
+    /* PERFIL */
+    .perfil {
+      background: linear-gradient(120deg, #e7f0ff, #f3e8ff);
+      padding: 25px;
+      border-radius: 15px;
+      margin-top: 20px;
+      border-left: 5px solid #5b00b7;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .perfil h3 { color: #5b00b7; margin-bottom: 10px; font-size: 1.3em; }
+    .perfil p { margin: 8px 0; }
+    .perfil p strong { color: #004d99; }
+
+    /* ACTIVIDADES */
+    .actividad {
+      background-color: #f9f9ff;
+      padding: 14px 18px;
+      margin-top: 18px;
+      border-left: 5px solid #004d99;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .actividad:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+
+    .actividad .titulo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .actividad .titulo h3 {
+      color: #5b00b7;
+      font-size: 1.15em;
+      margin: 0;
+    }
+
+    .actividad .titulo .chev {
+      font-size: 1.2em;
+      transition: transform 0.25s ease;
+    }
+
+    .actividad.open .titulo .chev { transform: rotate(90deg); }
+
+    /* detalle oculto por defecto */
+    .actividad .detalle { display: none; margin-top: 12px; line-height: 1.45; }
+
+    .actividad.open .detalle { display: block; }
+
+    .conceptos { margin: 12px 0; padding: 10px; border-radius: 8px; background: linear-gradient(180deg,#ffffff,#f7faff); border: 1px solid rgba(90,90,200,0.04); }
+
+    .conceptos h4 { margin: 6px 0; color:#004d99; }
+
+    .infografia { margin-top: 14px; }
+
+    @keyframes fadeIn { from {opacity: 0; transform: translateY(10px);} to {opacity: 1; transform: translateY(0);} }
+
+    /* responsivo */
+    @media (max-width:600px){
+      header h1 { font-size: 1.6rem; }
+      nav a { padding: 10px 12px; font-size: 0.95rem; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>BLOGS DE GERENCIA Y MERCADO</h1>
+    <p>Portafolio de Aprendizaje Personal - Subproyecto de Gerencia en T.I.</p>
+  </header>
+
+  <nav id="main-nav">
+    <a href="#" data-target="presentacion" onclick="mostrarSeccion('presentacion', event)">Presentación</a>
+    <a href="#" data-target="modulo1" onclick="mostrarSeccion('modulo1', event)">Módulo 1</a>
+    <a href="#" data-target="modulo2" onclick="mostrarSeccion('modulo2', event)">Módulo 2</a>
+    <a href="#" data-target="modulo3" onclick="mostrarSeccion('modulo3', event)">Módulo 3</a>
+    <a href="#" data-target="modulo4" onclick="mostrarSeccion('modulo4', event)">Módulo 4</a>
+  </nav>
+
+  <!-- PRESENTACIÓN (activa por defecto) -->
+  <section id="presentacion" class="active">
+    <h2>Presentación del Subproyecto</h2>
+    <p><strong>Título:</strong> Estrategias digitales para mejorar el aprendizaje colaborativo.</p>
+    <p><strong>Objetivo general:</strong> Implementar herramientas digitales que fortalezcan el trabajo en equipo y el aprendizaje autónomo de los estudiantes.</p>
+
+    <div class="perfil">
+      <h3>Descripción Personal</h3>
+      <p><strong>Nombre:</strong> Eduar Fandiño</p>
+      <p><strong>Carrera:</strong> Ingeniería en Informática</p>
+      <p><strong>Perfil:</strong> Soy estudiante de Ingeniería en Informática cursando el séptimo semestre . Me caracterizo por ser una persona responsable , proactiva que le gusta aprender cosas nuevas , tambien me destaco por ser una persona impulsiva  que pude ser una de mis fortalezas como una debilidad me da esa energia para empezar , pero el problema  viene cuando esa velocidad anula mi capacidad de frenar y pensar en las consecuencia . En cada proyecto me gusta trabajar con mis compañero de equipo y aprender cosa nuevo  y ayudarnos mutuamente cada para lograr nuestras meta .</p>
+    </div>
+  </section>
+
+  <!-- MÓDULO 1 (contiene actividades expandibles) -->
+  <section id="modulo1">
+    <h2>📘 Módulo 1: Gerencia en la Tecnología de la Información</h2>
+  <!-- MÓDULO 1 (reemplaza esta sección en tu archivo) -->
+  <!-- ACTIVIDAD 1: ya resuelta, pero oculta hasta que se haga clic -->
+  <div class="actividad" id="act-descubrir">
+    <div class="titulo" onclick="toggleActividad('act-descubrir')">
+      <h3>Actividad 1: Descubriendo la Gerencia</h3>
+      <div class="chev">▶</div>
+    </div>
+
+    <div class="detalle">
+      <p>Se presentan los cinco conceptos gerenciales con su definición, <strong>justificación (ejemplo real o hipotético)</strong> aplicado a Ingeniería en Informática y una fuente de referencia. Al final hay un espacio para agregar la infografía.</p>
+
+      <div class="conceptos">
+        <h4>1️⃣ Planificación Estratégica</h4>
+        <p><strong>Definición:</strong> Proceso para definir misión, visión y objetivos a largo plazo; traza la hoja de ruta organizacional.</p>
+        <p><strong>Justificación (ejemplo):</strong> Al planificar la migración de un ERP a la nube, un ingeniero en informática puede prever necesidades de capacidad, compatibilidad de datos y fases de implementación. Esto evita interrupciones en la operación y sobrecostos: por ejemplo, planificar instancias escalables desde el inicio evita tener que comprar hardware adicional urgente cuando aumenta la carga.</p>
+        <p><strong>Fuente:</strong> Porter, M. E. (1996). <em>What is Strategy?</em> Harvard Business Review.</p>
+      </div>
+
+      <div class="conceptos">
+        <h4>2️⃣ Liderazgo</h4>
+        <p><strong>Definición:</strong> Habilidad de influir y motivar a un equipo para alcanzar metas comunes, fomentando comunicación y confianza.</p>
+        <p><strong>Justificación (ejemplo):</strong> En el desarrollo de una app crítica, un líder técnico que organiza daily stand-ups y gestiona conflictos reduce retrabajos y acelera entregas. Por ejemplo, al mediar entre QA y desarrolladores para priorizar correcciones, evita que bugs importantes lleguen a producción y mantiene la moral del equipo.</p>
+        <p><strong>Fuente:</strong> Goleman, D. (2000). <em>Leadership That Gets Results.</em> Harvard Business Review.</p>
+      </div>
+
+      <div class="conceptos">
+        <h4>3️⃣ Gestión del Cambio</h4>
+        <p><strong>Definición:</strong> Estrategias para acompañar la transición en procesos o tecnología, reduciendo resistencia y facilitando la adopción.</p>
+        <p><strong>Justificación (ejemplo):</strong> Al implementar un sistema de control de versiones nuevo (p. ej. migración de SVN a Git), la gestión del cambio mediante talleres y guías prácticas asegura que los desarrolladores adopten buenas prácticas y no se pierdan commits importantes. Esto evita pérdida de historial y errores por mal uso de la herramienta.</p>
+        <p><strong>Fuente:</strong> Kotter, J. P. (2012). <em>Leading Change.</em> Harvard Business Review Press.</p>
+      </div>
+
+      <div class="conceptos">
+        <h4>4️⃣ Toma de Decisiones</h4>
+        <p><strong>Definición:</strong> Proceso de elegir la mejor alternativa con base en datos, análisis de riesgos y objetivos organizacionales.</p>
+        <p><strong>Justificación (ejemplo):</strong> Ante la necesidad de entregar una funcionalidad antes de una fecha límite, un ingeniero decide entre recortar alcance o aumentar recursos. Si analiza tiempo, costo y calidad y opta por un MVP (alcance reducido pero funcional), se entrega a tiempo y se recoge feedback temprano, evitando lanzar una solución incompleta que dañe la experiencia del usuario.</p>
+        <p><strong>Fuente:</strong> Kahneman, D. (2011). <em>Thinking, Fast and Slow.</em></p>
+      </div>
+
+      <div class="conceptos">
+        <h4>5️⃣ Estructura Organizacional</h4>
+        <p><strong>Definición:</strong> Distribución de roles, responsabilidades y canales de comunicación que permite coordinar esfuerzos.</p>
+        <p><strong>Justificación (ejemplo):</strong> En un equipo que adopta Scrum, asignar roles claros (Product Owner, Scrum Master, Devs) permite iteraciones rápidas y menor ambigüedad en responsabilidades. Por ejemplo, cuando el Product Owner prioriza correctamente el backlog, el equipo puede enfocarse en entregar valor en sprints, evitando cambios constantes que generan desperdicio.</p>
+        <p><strong>Fuente:</strong> Schwaber, K. & Sutherland, J. (2020). <em>The Scrum Guide.</em></p>
+      </div>
+      <p><strong>Conclusión:</strong> Cada concepto explicado aporta una herramienta concreta que el ingeniero en informática puede aplicar para mejorar calidad, eficiencia y gobernanza de proyectos tecnológicos.</p>
+    </div>
+  </div>
+
+  <!-- INFOGRAFIA : Enlace a Google Drive -->
+  <div class="actividad" id="act-actividad2">
+    <div class="titulo" onclick="toggleActividad('act-actividad2')">
+      <h3>INFOGRAFIA: Material </h3>
+      <div class="chev">▶</div>
+    </div>
+
+    <div class="detalle">
+      <p>Haz clic en el siguiente enlace para acceder al material en Google Drive:</p>
+      <p>
+        <a href=https://drive.google.com/file/d/1S1wy-p3QTBR0aEfSSoG23KFfoa-ET4rz/view?usp=drivesdk" 
+           target="_blank" 
+           style="color: #5b00b7; text-decoration: underline; font-weight: bold;">
+          📂 Abrir Actividad 2 en Google Drive
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ACTIVIDAD 2: Caso de Estudio (igual que antes) -->
+<div class="actividad" id="act-caso">
+  <div class="titulo" onclick="toggleActividad('act-caso')">
+    <h3>Actividad 2: Caso de Estudio — Fallo y Éxito Gerencial</h3>
+    <div class="chev">▶</div>
+  </div>
+
+  <div class="detalle">
+    <p>Haz clic en los siguientes enlaces para acceder al material:</p>
+
+    <div class="infografia">
+      <p>📄 <strong>Documento del Caso de Estudio:</strong></p>
+      <p>
+        <a href="https://drive.google.com/file/d/1gsTp0caNDIswez5SacTAxneTS1xtmLIc/view?usp=drivesdk"
+           target="_blank"
+           style="color: #5b00b7; text-decoration: underline; font-weight: bold;">
+           👉 Ver Documento en Google Drive
+        </a>
+      </p>
+
+      <p>🎥 <strong>Video en YouTube:</strong></p>
+      <p>
+        <a href="https://youtu.be/tOVplTXle6k?si=lUmxPG1RzXiKYPoP"
+           target="_blank"
+           style="color: #5b00b7; text-decoration: underline; font-weight: bold;">
+           ▶️ Ver Presentación en YouTube
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+
+</section>  <!-- 👈 ESTA LÍNEA CIERRA BIEN EL MÓDULO 1 -->
+
+<!-- MÓDULOS FUTUROS (no los toqué, mantuve el mensaje de "se agregan actividades") -->
+<section id="modulo2">
+  <h2>📗 Módulo 2</h2>
+ <!-- ACTIVIDAD 1 DEL MÓDULO 2 -->
+<div class="actividad" id="mod2-presentacion">
+  <div class="titulo" onclick="toggleActividad('mod2-presentacion')">
+    <h3>Actividad 1: Presentación del Módulo 2</h3>
+    <div class="chev">▶</div>
+  </div>
+
+  <div class="detalle">
+    <p>Haz clic en el siguiente enlace para acceder a la presentación donde se encuentran los dispositivos:</p>
+
+    <p>
+      <a href="https://www.canva.com/design/DAG4ycSEhVo/fBq_Ij7aTF0UAWSlgYroJA/view?utm_content=DAG4ycSEhVo&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h0be15c54c5"
+         target="_blank"
+         style="color: #5b00b7; text-decoration: underline; font-weight: bold;">
+         📂 Ver Presentación (Dispositivos)
+      </a>
+    </p>
+  </div>
+</div>
+
+<!-- ACTIVIDAD 2 DEL MÓDULO 2 -->
+<div class="actividad" id="mod2-video">
+  <div class="titulo" onclick="toggleActividad('mod2-video')">
+    <h3>Actividad 2: Video del Módulo 2</h3>
+    <div class="chev">▶</div>
+  </div>
+
+  <div class="detalle">
+    <p>Haz clic para ver el video correspondiente a este módulo:</p>
+
+    <p>
+      <a href="https://youtu.be/xTQoOdoKe-8?si=SVjMxTqnqox4-kGO"
+         target="_blank"
+         style="color: #5b00b7; text-decoration: underline; font-weight: bold;">
+         ▶️ Ver Video del Módulo 2
+      </a>
+    </p>
+  </div>
+</div>
+
+</section>
+
+ <section id="modulo3">
+  <h2>📙 Módulo 3 – Informes</h2>
+
+    <!-- 📄 INFORME DE MARKETING -->
+  <div class="actividad" id="mod3-marketing">
+    <div class="titulo" onclick="toggleActividad('mod3-marketing')">
+      <h3>📄 Informe de Marketing</h3>
+      <div class="chev">▶</div>
+    </div>
+
+    <div class="detalle">
+      <p>
+        Este informe se centra en el estudio del marketing como disciplina,
+        abordando su concepto, objetivos y los principales tipos de marketing,
+        así como su importancia en el desarrollo y posicionamiento de productos.
+      </p>
+      <p>
+        <strong>Accede al informe:</strong><br>
+        <a href="https://drive.google.com/file/d/17UrHiKT3gYfsbSSC9g71gRWLTeUPLGWy/view?usp=drivesdk"
+           target="_blank"
+           style="color: #5b00b7; text-decoration: underline; font-weight: bold;">
+          👉 Ver Documento en Google Drive
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <!-- 💼 INFORME DEL EMPRENDIMIENTO -->
+  <div class="actividad" id="mod3-emprendimiento">
+    <div class="titulo" onclick="toggleActividad('mod3-emprendimiento')">
+      <h3>💼 Informe del Emprendimiento</h3>
+      <div class="chev">▶</div>
+    </div>
+
+    <div class="detalle">
+      <p>
+        Este informe describe el emprendimiento desarrollado,
+        incluyendo la idea de negocio, análisis del mercado,
+        costos, producción y estrategias de comercialización.
+      </p>
+      <p>
+        <strong>Accede al informe:</strong><br>
+        <a href="https://drive.google.com/file/d/1S0nNE98N6o7bEa2cBNXSigz6kKPNjqDY/view?usp=drivesdk"
+           target="_blank"
+           style="color: #5b00b7; text-decoration: underline; font-weight: bold;">
+          👉 Ver Documento en Google Drive
+        </a>
+      </p>
+    </div>
+  </div>
+
+</section>
+
+<section id="modulo4">
+  <h2>📒 Módulo 4</h2>
+  <p>Aquí se agregan las actividades correspondientes a este módulo cuando sean asignadas.</p>
+</section>
+  <footer>
+    <p>© 2025 - Blogs de Gerencia y Mercado | Portafolio Académico - Eduar Fandiño</p>
+  </footer>
+
+  <script>
+    // Mostrar sección y actualizar clase active en nav
+    function mostrarSeccion(id, evt) {
+      if (evt) evt.preventDefault();
+      const secciones = document.querySelectorAll('section');
+      secciones.forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) {
+        target.classList.add('active');
+      }
+      // cerrar todas las actividades cuando se cambia de sección
+      document.querySelectorAll('.actividad').forEach(a => a.classList.remove('open'));
+
+      // actualizar nav activo
+      document.querySelectorAll('nav a').forEach(a=>{
+        a.classList.remove('active');
+        if (a.getAttribute('data-target') === id) a.classList.add('active');
+      });
+    }
+
+    // alterna la visibilidad del detalle dentro de cada actividad
+    function toggleActividad(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle('open');
+      // si la sección que contiene la actividad está oculta, mostrarla
+      const parentSection = el.closest('section');
+      if (parentSection && !parentSection.classList.contains('active')) {
+        mostrarSeccion(parentSection.id);
+      }
+    }
+
+    // inicial: dejar presentación visible y marcar nav
+    document.addEventListener('DOMContentLoaded', function(){
+      // marcar nav "presentacion" como activo
+      document.querySelectorAll('nav a').forEach(a=>{
+        if (a.getAttribute('data-target') === 'presentacion') a.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
